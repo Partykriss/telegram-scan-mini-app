@@ -1,0 +1,34 @@
+services:
+  scaner-tun:
+    container_name: scaner-tun
+    image: cloudflare/cloudflared:latest
+    restart: always
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    command: tunnel run
+    networks:
+      - scaner-network
+
+  scaner-back:
+    container_name: scaner-back
+    build: ./backend
+    restart: always
+    env_file: .env
+    networks:
+      - scaner-network
+
+  scaner-front:
+    container_name: scaner-front
+    build:
+      context: .
+      dockerfile: ./frontend/Dockerfile
+      args:
+        - VITE_API_URL=${VITE_API_URL}
+    restart: always
+    networks:
+      - scaner-network
+
+networks:
+  scaner-network:
+    driver: bridge
+

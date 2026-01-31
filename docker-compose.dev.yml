@@ -1,0 +1,39 @@
+services:
+  # 1. Туннель для Dev (нужен отдельный токен или настройки в Cloudflare)
+  scaner-tun-dev:
+    container_name: scaner-tun-dev
+    image: cloudflare/cloudflared:latest
+    restart: always
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN} # Используем Dev-токен
+    command: tunnel run
+    networks:
+      - scaner-network-dev
+
+  # 2. Бэкенд для Dev
+  scaner-back-dev:
+    container_name: scaner-back-dev
+    build: ./backend
+    restart: always
+    env_file: .env.dev # Читаем из dev-файла
+    volumes:
+      - ./backend:/app # Прокидываем код для Hot Reload
+    networks:
+      - scaner-network-dev
+
+  # 3. Фронтенд для Dev
+  scaner-front-dev:
+    container_name: scaner-front-dev
+    build:
+      context: .
+      dockerfile: ./frontend/Dockerfile
+      args:
+        - VITE_API_URL=${VITE_API_URL_DEV} # Передаем Dev-адрес бэкенда
+    restart: always
+    networks:
+      - scaner-network-dev
+
+networks:
+  # 4. Отдельная сеть для Dev
+  scaner-network-dev:
+    driver: bridge
