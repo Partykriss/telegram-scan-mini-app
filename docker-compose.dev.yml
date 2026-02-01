@@ -28,7 +28,7 @@ services:
       context: .
       dockerfile: ./frontend/Dockerfile
       args:
-        - VITE_API_URL=${VITE_API_URL_DEV} # Передаем Dev-адрес бэкенда
+        - VITE_API_URL=${VITE_API_URL} # Передаем Dev-адрес бэкенда
     restart: always
     networks:
       - scaner-network-dev

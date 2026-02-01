@@ -212,10 +212,11 @@ function App() {
       }
     } catch (error) {
       console.error("PDF Error:", error);
+      const errorMsg = `Error sending to server: (${BACKEND_URL}). Is Cloudflare Tunnel running? Details: ${error.message}`;
       try {
-        tg?.showAlert?.("Error sending to server. Is Cloudflare Tunnel running?");
+        tg?.showAlert?.(errorMsg);
       } catch {
-        alert("Error sending to server. Is Cloudflare Tunnel running?");
+        alert(errorMsg);
       }
     } finally {
       setIsUploading(false);
@@ -225,7 +226,7 @@ function App() {
   return (
     <div className="app-container">
       <header>
-        <h1>Smart Scanner</h1>
+        <h1>Smart Scaner</h1>
       </header>
 
       <main className="preview-container">
