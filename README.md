@@ -49,15 +49,6 @@ Create `.env.dev` with:
 BOT_TOKEN=123456:telegram-bot-token
 PORT=9011
 ALLOWED_ORIGINS=http://localhost:5173
-```
-
-You can start from the provided example:
-```
-cp .env.dev.example .env.dev
-```
-
-In your root `.env` (or export in shell) for dev, you also need:
-```
 TUNNEL_TOKEN=your-cloudflare-tunnel-token
 VITE_API_URL=https://your-dev-tunnel-domain
 ```
